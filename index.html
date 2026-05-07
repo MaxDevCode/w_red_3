@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Приглашение на свадьбу</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Титульный экран -->
+    <div id="intro-screen">
+        <h1 class="great-vibes intro-title anim-fade-in">Приглашение</h1>
+
+        <div
+            class="envelope-container"
+            id="open-envelope"
+            role="button"
+            tabindex="0"
+            aria-label="Открыть приглашение"
+        >
+            <img src="images/envelope.png" alt="Конверт" class="envelope-img" draggable="false">
+            <p class="click-hint anim-blink">Нажмите на конверт</p>
+        </div>
+    </div>
+
+    <!-- Основной контент -->
+    <div id="main-content" class="hidden" aria-hidden="true">
+        
+        <!-- Блок 1: Фото и дата -->
+        <section class="section hero-section">
+            <div class="container-large anim-element anim-zoom">
+                <img src="images/newlyweds.png" alt="Молодожены" class="hero-img">
+                <h2 class="great-vibes date-title">30 Июля 2026</h2>
+            </div>
+        </section>
+
+        <!-- Блок 2: Дресс-код -->
+        <section class="section dresscode-section">
+            <div class="container">
+                <h2 class="great-vibes section-title anim-element anim-up">Дресс-код</h2>
+
+                <p class="dresscode-text anim-element anim-up">
+                    Мы будем рады, если в своих нарядах вы поддержите цветовую палитру нашего торжества.
+                </p>
+
+                <div class="dresscode-colors anim-element anim-zoom">
+                    <div class="dresscode-color color-red"></div>
+                    <div class="dresscode-color color-burgundy"></div>
+                    <div class="dresscode-color color-pink"></div>
+                    <div class="dresscode-color color-white"></div>
+                    <div class="dresscode-color color-black"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Блок 3: Обращение и календарь -->
+        <section class="section calendar-section">
+            <div class="container">
+
+                <div class="guest-block anim-element anim-up">
+                    <h2 class="great-vibes guest-title">Дорогие гости</h2>
+
+                    <p class="guest-text">
+                        Мы с огромной радостью приглашаем вас разделить с нами день,
+                        который станет началом нашей семейной истории.
+                    </p>
+
+                    <p class="guest-text">
+                        Для нас очень важно, чтобы рядом в этот момент были самые близкие люди.
+                        Пусть этот вечер наполнится теплом, улыбками, любовью и красивыми воспоминаниями.
+                    </p>
+                </div>
+
+                <h2 class="great-vibes month-title anim-element anim-up">Июль</h2>
+                <img src="images/calendar.png" alt="Календарь" class="calendar-img anim-element anim-zoom">
+
+            </div>
+        </section>
+
+        <!-- Блок 4: Расписание -->
+        <section class="section schedule-section">
+            <div class="container">
+                <h2 class="great-vibes section-title anim-element anim-up">Расписание</h2>
+                
+                <div class="timeline-container">
+                    <div class="timeline-line"></div>
+
+                    <div class="timeline-row anim-element anim-left">
+                        <div class="left-side">
+                            <div class="title-text">СБОР ГОСТЕЙ</div>
+                            <div class="desc-text">Приветственный фуршет</div>
+                        </div>
+
+                        <div class="timeline-dot"></div>
+
+                        <div class="right-side">
+                            <div class="time-text">15.30</div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-row anim-element anim-right">
+                        <div class="left-side">
+                            <div class="time-text">16.00</div>
+                        </div>
+
+                        <div class="timeline-dot"></div>
+
+                        <div class="right-side">
+                            <div class="title-text">ЦЕРЕМОНИЯ</div>
+                            <div class="desc-text">Торжественная регистрация</div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-row anim-element anim-left">
+                        <div class="left-side">
+                            <div class="title-text">УЖИН</div>
+                            <div class="desc-text">Начало банкета</div>
+                        </div>
+
+                        <div class="timeline-dot"></div>
+
+                        <div class="right-side">
+                            <div class="time-text">17.00</div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-row anim-element anim-right">
+                        <div class="left-side">
+                            <div class="time-text">20.30</div>
+                        </div>
+
+                        <div class="timeline-dot"></div>
+
+                        <div class="right-side">
+                            <div class="title-text">СВАДЕБНЫЙ ТОРТ</div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-row anim-element anim-left">
+                        <div class="left-side">
+                            <div class="title-text">ЗАВЕРШЕНИЕ ВЕЧЕРА</div>
+                        </div>
+
+                        <div class="timeline-dot"></div>
+
+                        <div class="right-side">
+                            <div class="time-text">22.00</div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Блок 5: Адрес -->
+        <section class="section address-section">
+            <div class="container">
+                <h2 class="great-vibes address-title anim-element anim-up delay-1">Адрес проведения</h2>
+
+                <p class="address-place anim-element anim-up delay-2">
+                    Загородная усадьба «Белый сад»
+                </p>
+
+                <p class="address-text anim-element anim-up delay-3">
+                    г. Москва, Лесная аллея, 14
+                </p>
+
+                <p class="address-note anim-element anim-up delay-4">
+                    Будем ждать вас в этом уютном месте, чтобы вместе разделить наш особенный день.
+                </p>
+
+                <img src="images/estate.png" alt="Усадьба Белый сад" class="estate-img anim-element anim-zoom delay-4">
+            </div>
+        </section>
+
+        <!-- Блок 6: Подтверждение присутствия -->
+        <section class="section rsvp-section">
+            <div class="container">
+                <h2 class="great-vibes rsvp-title anim-element anim-up">Ждём вас</h2>
+
+                <p class="rsvp-text anim-element anim-up delay-1">
+                    Пожалуйста, подтвердите своё присутствие до 1 июля.
+                </p>
+
+                <button type="button" class="rsvp-button anim-element anim-up delay-2">
+                    Подтвердить присутствие
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const introScreen = document.getElementById('intro-screen');
+            const mainContent = document.getElementById('main-content');
+            const envelope = document.getElementById('open-envelope');
+
+            if (!introScreen || !mainContent || !envelope) return;
+
+            let isOpened = false;
+
+            const openInvitation = () => {
+                if (isOpened) return;
+
+                isOpened = true;
+                envelope.classList.add('opening');
+
+                setTimeout(() => {
+                    introScreen.classList.add('fade-out');
+                }, 300);
+
+                setTimeout(() => {
+                    introScreen.style.display = 'none';
+                    introScreen.setAttribute('aria-hidden', 'true');
+
+                    mainContent.classList.remove('hidden');
+                    mainContent.setAttribute('aria-hidden', 'false');
+
+                    window.scrollTo(0, 0);
+                    initScrollAnimations();
+                }, 900);
+            };
+
+            envelope.addEventListener('click', openInvitation);
+
+            envelope.addEventListener('keydown', (event) => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    openInvitation();
+                }
+            });
+
+            function initScrollAnimations() {
+                const animatedElements = document.querySelectorAll('.anim-element');
+
+                if (!('IntersectionObserver' in window)) {
+                    animatedElements.forEach((element) => {
+                        element.classList.add('show');
+                    });
+
+                    return;
+                }
+
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('show');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.15 });
+
+                animatedElements.forEach((element) => {
+                    observer.observe(element);
+                });
+            }
+        });
+    </script>
+</body>
+</html>

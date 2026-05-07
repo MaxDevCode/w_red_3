@@ -1,0 +1,736 @@
+:root {
+    --bg-red: #b20205;
+    --bg-white: #ffffff;
+
+    --text-dark: #222222;
+    --text-light: #ffffff;
+
+    --font-main: 'Cormorant Garamond', serif;
+    --font-script: 'Great Vibes', cursive;
+
+    --section-padding: 6rem 1rem;
+    --anim-duration: 1s;
+    --anim-distance: 45px;
+}
+
+/* ============================
+   База
+   ============================ */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--bg-red);
+    color: var(--text-light);
+    overflow-x: hidden;
+}
+
+.great-vibes {
+    font-family: var(--font-script);
+    font-weight: normal;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.section {
+    padding: var(--section-padding);
+    text-align: center;
+}
+
+.container,
+.container-large {
+    width: 100%;
+    margin: 0 auto;
+}
+
+.container {
+    max-width: 900px;
+}
+
+.container-large {
+    max-width: 1200px;
+}
+
+.section-title,
+.guest-title,
+.address-title,
+.rsvp-title {
+    font-size: 4rem;
+}
+
+.section-title {
+    margin-bottom: 4rem;
+    color: var(--bg-red);
+}
+
+/* ============================
+   Титульный экран
+   ============================ */
+
+#intro-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+
+    background-color: var(--bg-red);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    transition: opacity 0.6s ease-out;
+}
+
+#intro-screen.fade-out {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.intro-title {
+    font-size: 5rem;
+    margin-bottom: 40px;
+}
+
+.envelope-container {
+    width: 100%;
+    cursor: pointer;
+    text-align: center;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    transition:
+        transform 0.5s ease,
+        opacity 0.5s ease;
+
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+}
+
+.envelope-container.opening {
+    transform: scale(1.08) translateY(-10px);
+    opacity: 0.85;
+}
+
+.envelope-container:focus-visible {
+    outline: 2px solid rgba(255, 255, 255, 0.75);
+    outline-offset: 10px;
+    border-radius: 24px;
+}
+
+.envelope-img {
+    width: 98%;
+    max-width: 760px;
+    height: auto;
+
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.click-hint {
+    margin-top: 30px;
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+}
+
+/* ============================
+   Фото + дата
+   ============================ */
+
+.hero-section {
+    height: 100svh;
+    min-height: 100svh;
+    position: relative;
+    padding: 0;
+    overflow: hidden;
+}
+
+.hero-section .container-large {
+    height: 100%;
+    position: relative;
+}
+
+.hero-img {
+    width: 95%;
+    max-width: 1100px;
+    height: auto;
+
+    position: absolute;
+    left: 50%;
+    top: 42%;
+
+    transform: translate(-50%, -50%);
+}
+
+.date-title {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 5.5vh;
+
+    margin: 0;
+    font-size: 2.8rem;
+    line-height: 1.1;
+    letter-spacing: 4px;
+    text-align: center;
+    opacity: 0.95;
+}
+
+/* ============================
+   Цветовые темы секций
+   ============================ */
+
+.dresscode-section,
+.schedule-section,
+.rsvp-section {
+    background-color: var(--bg-white);
+    color: var(--text-dark);
+}
+
+.calendar-section,
+.address-section {
+    background-color: var(--bg-red);
+    color: var(--text-light);
+}
+
+/* ============================
+   Дресс-код
+   ============================ */
+
+.dresscode-text,
+.rsvp-text {
+    max-width: 520px;
+    margin: 0 auto 2.5rem;
+
+    font-size: 1.35rem;
+    line-height: 1.5;
+    font-style: italic;
+}
+
+.dresscode-text {
+    margin-top: -2rem;
+    font-size: 1.3rem;
+    opacity: 0.8;
+}
+
+.dresscode-colors {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.dresscode-color {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+
+    border: 1px solid rgba(0, 0, 0, 0.12);
+
+    opacity: 0;
+    transform: translateX(-110px) scale(0.45) rotate(-120deg);
+}
+
+.color-red {
+    background-color: #b20205;
+}
+
+.color-burgundy {
+    background-color: #5f0004;
+}
+
+.color-pink {
+    background-color: #d9a3a3;
+}
+
+.color-white {
+    background-color: #ffffff;
+}
+
+.color-black {
+    background-color: #222222;
+}
+
+.dresscode-colors.show .dresscode-color {
+    animation: colorFlyIn 0.85s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
+}
+
+.dresscode-colors.show .dresscode-color:nth-child(1) {
+    animation-delay: 0.05s;
+}
+
+.dresscode-colors.show .dresscode-color:nth-child(2) {
+    animation-delay: 0.18s;
+}
+
+.dresscode-colors.show .dresscode-color:nth-child(3) {
+    animation-delay: 0.31s;
+}
+
+.dresscode-colors.show .dresscode-color:nth-child(4) {
+    animation-delay: 0.44s;
+}
+
+.dresscode-colors.show .dresscode-color:nth-child(5) {
+    animation-delay: 0.57s;
+}
+
+.dresscode-color:hover {
+    transform: translateY(-6px) scale(1.08);
+}
+
+/* ============================
+   Обращение и календарь
+   ============================ */
+
+.guest-block {
+    max-width: 680px;
+    margin: 0 auto 5rem;
+}
+
+.guest-title {
+    margin-bottom: 2rem;
+}
+
+.guest-text {
+    margin: 0 auto 1.4rem;
+    font-size: 1.35rem;
+    line-height: 1.55;
+    opacity: 0.95;
+}
+
+.month-title {
+    font-size: 3.5rem;
+    margin-bottom: 0.4rem;
+}
+
+.calendar-img {
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+    display: block;
+    margin: 0.3rem auto 0;
+}
+
+/* ============================
+   Расписание
+   ============================ */
+
+.timeline-container {
+    position: relative;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.timeline-line {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+
+    width: 1px;
+    background: rgba(178, 2, 5, 0.2);
+
+    transform: translateX(-50%);
+}
+
+.timeline-row {
+    display: flex;
+    align-items: center;
+    position: relative;
+    margin-bottom: 4rem;
+}
+
+.timeline-row .left-side,
+.timeline-row .right-side {
+    width: 50%;
+}
+
+.timeline-row .left-side {
+    text-align: right;
+    padding-right: 30px;
+}
+
+.timeline-row .right-side {
+    text-align: left;
+    padding-left: 30px;
+}
+
+.timeline-dot {
+    position: absolute;
+    left: 50%;
+    z-index: 2;
+
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+
+    background-color: var(--bg-red);
+    box-shadow: 0 0 0 5px var(--bg-white);
+
+    transform: translateX(-50%) scale(0.8);
+    transition: transform 0.7s ease;
+}
+
+.timeline-row.show .timeline-dot {
+    transform: translateX(-50%) scale(1);
+}
+
+.time-text {
+    font-size: 3rem;
+    color: var(--bg-red);
+}
+
+.title-text {
+    font-size: 1.2rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.desc-text {
+    margin-top: 4px;
+    font-size: 1.1rem;
+    font-style: italic;
+    opacity: 0.7;
+}
+
+/* ============================
+   Адрес
+   ============================ */
+
+.address-section,
+.rsvp-section {
+    padding-bottom: 7rem;
+}
+
+.address-title {
+    margin-bottom: 2.5rem;
+}
+
+.address-place {
+    margin-bottom: 1rem;
+
+    font-size: 1.5rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.address-text {
+    margin-bottom: 2rem;
+    font-size: 1.5rem;
+}
+
+.address-note {
+    max-width: 540px;
+    margin: 0 auto;
+
+    font-size: 1.25rem;
+    line-height: 1.5;
+    font-style: italic;
+    opacity: 0.9;
+}
+
+.estate-img {
+    width: 100%;
+    max-width: 520px;
+    height: auto;
+    display: block;
+    margin: 3rem auto 0;
+}
+
+/* ============================
+   Подтверждение присутствия
+   ============================ */
+
+.rsvp-title {
+    margin-bottom: 2rem;
+    color: var(--bg-red);
+}
+
+.rsvp-text {
+    opacity: 0.85;
+}
+
+.rsvp-button {
+    display: inline-block;
+    border: none;
+    border-radius: 999px;
+
+    background-color: var(--bg-red);
+    color: var(--text-light);
+
+    padding: 1rem 2.2rem;
+
+    font-family: var(--font-main);
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease;
+
+    -webkit-tap-highlight-color: transparent;
+}
+
+.rsvp-button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(178, 2, 5, 0.25);
+}
+
+.rsvp-button:active {
+    transform: translateY(-1px) scale(0.98);
+}
+
+.rsvp-button:focus-visible {
+    outline: 2px solid var(--bg-red);
+    outline-offset: 5px;
+}
+
+/* ============================
+   Анимации
+   ============================ */
+
+.anim-fade-in {
+    animation: fadeIn 2s ease-out;
+}
+
+.anim-blink {
+    animation: blink 2.5s infinite;
+}
+
+.anim-element {
+    opacity: 0;
+    transition:
+        opacity var(--anim-duration) ease,
+        transform var(--anim-duration) ease;
+    will-change: opacity, transform;
+}
+
+.anim-up {
+    transform: translateY(var(--anim-distance));
+}
+
+.anim-left {
+    transform: translateX(calc(var(--anim-distance) * -1));
+}
+
+.anim-right {
+    transform: translateX(var(--anim-distance));
+}
+
+.anim-zoom {
+    transform: scale(0.94);
+}
+
+.anim-element.show {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+}
+
+.delay-1 {
+    transition-delay: 0.08s;
+}
+
+.delay-2 {
+    transition-delay: 0.22s;
+}
+
+.delay-3 {
+    transition-delay: 0.36s;
+}
+
+.delay-4 {
+    transition-delay: 0.50s;
+}
+
+.timeline-row:nth-child(2) {
+    transition-delay: 0.05s;
+}
+
+.timeline-row:nth-child(3) {
+    transition-delay: 0.15s;
+}
+
+.timeline-row:nth-child(4) {
+    transition-delay: 0.25s;
+}
+
+.timeline-row:nth-child(5) {
+    transition-delay: 0.35s;
+}
+
+.timeline-row:nth-child(6) {
+    transition-delay: 0.45s;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes blink {
+    0%,
+    100% {
+        opacity: 0.3;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+@keyframes colorFlyIn {
+    0% {
+        opacity: 0;
+        transform: translateX(-110px) scale(0.45) rotate(-120deg);
+    }
+
+    60% {
+        opacity: 1;
+        transform: translateX(12px) scale(1.12) rotate(12deg);
+    }
+
+    82% {
+        transform: translateX(-4px) scale(0.96) rotate(-4deg);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateX(0) scale(1) rotate(0);
+    }
+}
+
+/* ============================
+   Мобильная адаптация
+   ============================ */
+
+@media (max-width: 768px) {
+    .intro-title {
+        font-size: 3.5rem;
+    }
+
+    .envelope-img {
+        max-width: 96vw;
+    }
+
+    .hero-img {
+        width: 100%;
+        top: 41%;
+    }
+
+    .date-title {
+        font-size: 2.2rem;
+        bottom: 5vh;
+    }
+
+    .section-title,
+    .guest-title,
+    .address-title,
+    .rsvp-title {
+        font-size: 3.4rem;
+    }
+
+    .guest-block {
+        margin-bottom: 4rem;
+    }
+
+    .dresscode-text,
+    .guest-text,
+    .address-note,
+    .rsvp-text {
+        font-size: 1.15rem;
+    }
+
+    .guest-text {
+        line-height: 1.55;
+    }
+
+    .dresscode-color {
+        width: 52px;
+        height: 52px;
+    }
+
+    .month-title {
+        font-size: 3.2rem;
+        margin-bottom: 0.25rem;
+    }
+
+    .calendar-img {
+        max-width: 260px;
+        margin-top: 0.2rem;
+    }
+
+    .time-text {
+        font-size: 2.2rem;
+    }
+
+    .title-text {
+        font-size: 1rem;
+    }
+
+    .timeline-row .left-side {
+        padding-right: 15px;
+    }
+
+    .timeline-row .right-side {
+        padding-left: 15px;
+    }
+
+    .address-place {
+        font-size: 1.2rem;
+    }
+
+    .address-text {
+        font-size: 1.25rem;
+    }
+
+    .estate-img {
+    max-width: 100%;
+    margin-top: 2.2rem;
+}
+
+    .rsvp-button {
+        font-size: 1.1rem;
+        padding: 0.95rem 1.8rem;
+    }
+}
+
+/* ============================
+   Доступность: отключение анимаций
+   ============================ */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .anim-element,
+    .dresscode-color {
+        opacity: 1;
+        transform: none;
+    }
+}
